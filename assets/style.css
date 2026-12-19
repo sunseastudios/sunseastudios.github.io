@@ -1,0 +1,110 @@
+/* Sunsea Studios / Marble Ride - support and privacy pages. Plain CSS, no external requests (no web fonts, no trackers). */
+:root {
+  --ink: #2a2566;
+  --ink-soft: #5d5996;
+  --primary: #5b4fe0;
+  --primary-dark: #3a2faf;
+  --accent: #ffa51f;
+  --sea: #2f9be0;
+  --panel: #ffffff;
+  --panel-alt: #f1efff;
+  --line: #dddaf7;
+  --bg-top: #8f9bff;
+  --bg-bottom: #4d3fc4;
+  --bg-end: #f1efff;
+  --radius: 22px;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg-end); }
+body {
+  margin: 0;
+  color: var(--ink);
+  /* purple at the top, then a long soft fade into a light lavender (no hard purple-to-white edge on long pages).
+     Not "fixed": iOS Safari ignores fixed backgrounds, so the same picture is used everywhere. */
+  background: var(--bg-end) linear-gradient(180deg, var(--bg-top) 0, var(--bg-bottom) 520px, #6a5fd8 660px,
+              #a9a2f0 860px, #dcd8fc 1060px, var(--bg-end) 1240px) no-repeat;
+  line-height: 1.6;
+  font-size: 17px;
+  min-height: 100vh;
+}
+a { color: var(--primary); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.top {
+  background: #17133f;
+  padding: 14px 20px;
+  padding-top: max(14px, env(safe-area-inset-top));
+}
+.top-inner { max-width: 880px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand img { height: 30px; width: auto; display: block; }
+.lang { display: flex; gap: 6px; }
+.lang a {
+  color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: .04em;
+  padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.12);
+}
+.lang a[aria-current="true"] { background: #fff; color: var(--ink); }
+
+main { max-width: 880px; margin: 0 auto; padding: 28px 18px 40px; }
+
+.hero {
+  display: flex; align-items: center; gap: 22px; color: #fff; margin: 8px 4px 26px;
+}
+.hero img.icon { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 10px 28px rgba(20, 10, 80, .35); flex: none; }
+.hero h1 { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 900; text-shadow: 0 2px 0 rgba(20,10,80,.25); }
+.hero p { margin: 6px 0 0; font-size: 18px; opacity: .92; }
+
+.card {
+  background: var(--panel); border-radius: var(--radius); padding: 24px 26px;
+  box-shadow: 0 14px 34px rgba(25, 15, 90, .22); margin-bottom: 18px;
+}
+.card h2 { margin: 0 0 8px; font-size: 22px; font-weight: 900; }
+.card h3 { margin: 18px 0 4px; font-size: 18px; font-weight: 800; }
+.card p { margin: 0 0 10px; color: var(--ink-soft); }
+.card ul { margin: 6px 0 10px; padding-left: 22px; color: var(--ink-soft); }
+.muted { font-size: 14px; color: var(--ink-soft); }
+
+.faq h3 { margin-top: 0; }
+.faq > div { padding: 14px 0; border-top: 1px solid var(--line); }
+.faq > div:first-of-type { border-top: 0; padding-top: 4px; }
+
+.button {
+  display: inline-block; text-decoration: none; color: #fff; font-weight: 900; letter-spacing: .03em;
+  background: linear-gradient(180deg, #7468f5, var(--primary)); padding: 14px 26px; border-radius: 999px;
+  box-shadow: 0 5px 0 var(--primary-dark), 0 10px 20px rgba(40, 20, 140, .3); margin: 6px 0 4px;
+}
+.button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--primary-dark); }
+.mail { font-weight: 800; word-break: break-all; }
+
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.links a.tile {
+  display: block; text-decoration: none; color: var(--ink); background: var(--panel-alt); border-radius: 18px; padding: 16px 18px;
+  font-weight: 800; border: 2px solid transparent;
+}
+.links a.tile span { display: block; font-weight: 600; font-size: 14px; color: var(--ink-soft); }
+.links a.tile:hover { border-color: var(--primary); }
+
+.shots { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; }
+.shots img { width: 200px; height: auto; border-radius: 16px; scroll-snap-align: start; flex: none; box-shadow: 0 6px 18px rgba(25,15,90,.2); }
+
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.badges span { background: var(--panel-alt); color: var(--ink); font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+
+/* footer: a small white pill, readable on purple and on the light end of the page alike */
+footer {
+  text-align: center; color: var(--ink-soft); font-size: 14px; font-weight: 700; line-height: 1.9;
+  background: rgba(255,255,255,.94); border-radius: 18px; box-shadow: 0 6px 18px rgba(25,15,90,.12);
+  width: fit-content; max-width: calc(100% - 36px); padding: 8px 18px;
+  margin: 4px auto max(30px, env(safe-area-inset-bottom));
+}
+footer a { color: var(--primary); }
+footer img { height: 22px; vertical-align: middle; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .hero { flex-direction: column; text-align: center; gap: 14px; }
+  .hero h1 { font-size: 28px; }
+  .card { padding: 20px 18px; }
+  .brand img { height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
